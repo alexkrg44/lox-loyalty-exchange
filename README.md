@@ -6,7 +6,11 @@ A personal concept project: a marketplace where loyalty points from different br
 
 ## The demo
 
-Open [`index.html`](index.html) in any browser. No install needed.
+Open [`index.html`](index.html) in any browser. No install needed. It has three screens, switched from the left icon bar:
+
+- **Home**: landing page with the problem, how it works, four example users, the LOX token, fees and roadmap.
+- **Exchange**: your wallet on the left, the swap in the middle, live market prices on the right.
+- **Wallet**: balances, activity, undo and your current fee.
 
 - Pick an example trade or choose your own points to give and get.
 - A plain-English line tells you what you give, what you get, the fee and the price impact.

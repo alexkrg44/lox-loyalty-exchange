@@ -8,6 +8,21 @@
         "value": "inter",
         "createdAt": "2026-12-16T04:13:45.219Z",
         "reason": "Claude: Inter as body font was prescribed by the artifact server's design guide card (Outfit + Inter) for this LOX demo page"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-16T04:22:23.041Z",
+        "reason": "User asked the LOX demo to match their website design, whose site.css uses Instrument Serif throughout"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "lox-demo/index.html"
+        ],
+        "createdAt": "2026-12-16T04:22:23.054Z",
+        "reason": "User asked the LOX demo to match their website design, which sets one italic Instrument Serif accent word per heading"
       }
     ]
   }

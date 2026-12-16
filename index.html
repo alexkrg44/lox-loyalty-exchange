@@ -4,120 +4,328 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOX loyalty exchange demo</title>
-<meta name="claude:search" content="An interactive demo of a loyalty-points exchange: sample reward points from four made-up brands are swapped through constant-product (X·Y=K) liquidity pools paired with a LOX token. Pick an example trade or your own, read a plain-English summary of what you give, get and pay in fees, then swap and watch market prices move. Deep plum header, clay-rose buttons and white cards in an elegant serif, like a simplified Uniswap-style AMM simulator.">
+<meta name="claude:search" content="A dark landing page and demo app for LOX, a concept exchange where loyalty points from made-up brands are swapped through constant-product (X·Y=K) pools paired with a LOX token. A left icon rail switches between the landing page, the exchange (wallet on the left, swap and market on the right) and a wallet view. Black and orange with slate-blue accents, big condensed uppercase headlines, like a modern crypto or DeFi swap app with a whitepaper summary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,62..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-  --paper:light-dark(#fcf9f7,#0b0709);--surface:light-dark(#fff,#1c1317);--ink:light-dark(#1a1015,#faf5f3);
-  --muted:light-dark(#6e6267,#b9a9ae);--rule:light-dark(rgba(26,16,21,.14),rgba(250,245,243,.15));
-  --accent:light-dark(#8e5240,#eec6b8);--label:light-dark(#4f6585,#a3b4cc);--petal:light-dark(#f7e6de,#2a1820);
-  --plum:#2a1820;--blush:#fcf9f7;--flam:#d6a08e;--blue-lt:#a3b4cc;
-  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c0907;--s1:#17120f;--s2:#211a15;--line:rgba(255,240,228,.12);--ink:#f7efe7;--mute:#b5a79c;
+  --cream:#f6eee4;--dark:#16110d;--or:#ff6a1a;--or2:#ff9a52;--blue:#6f86a6;--blue2:#a3b4cc;--up:#7fd3a4;--down:#ff8f80;
+  --f:"Archivo","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font:19px/1.45 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
-.in{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1;margin:0;letter-spacing:-.015em}
-em{font-style:italic;color:var(--accent)}
-:focus-visible{outline:2px solid var(--blue-lt);outline-offset:3px}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:700;font-stretch:72%;text-transform:uppercase;line-height:.9;letter-spacing:-.02em}
+h1 i,h2 i{font-weight:500;font-style:italic}
+.o{color:var(--or)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+svg{display:block}
+
+/* Shell */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:14px max(20px,2vw);background:linear-gradient(var(--bg) 60%,transparent)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:72%;font-size:26px;letter-spacing:.02em;text-decoration:none}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--or);color:var(--dark);font-size:17px}
+.nav{display:flex;gap:4px;margin:0 auto;padding:5px;border-radius:999px;background:var(--s1);border:1px solid var(--line)}
+.nav a{padding:9px 18px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--mute)}
+.nav a[aria-current=page]{background:var(--cream);color:var(--dark);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 20px;border-radius:999px;background:var(--or);color:var(--dark);font-weight:700;text-decoration:none;border:0;min-height:48px;white-space:nowrap}
+.cta span{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--dark);color:var(--or)}
+.ghost{display:inline-flex;align-items:center;gap:12px;padding:6px 20px 6px 6px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:48px;background:transparent}
+.ghost span{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line)}
+.rail{position:fixed;left:max(14px,1.2vw);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:999px;background:var(--s1);border:1px solid var(--line)}
+.rail a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--mute);text-decoration:none;position:relative}
+.rail a:hover{color:var(--ink);background:var(--s2)}
+.rail a[aria-current=page]{background:var(--or);color:var(--dark)}
+.rail a::after{content:attr(data-tip);position:absolute;left:60px;padding:4px 10px;border-radius:8px;background:var(--cream);color:var(--dark);font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.rail a:hover::after,.rail a:focus-visible::after{opacity:1}
+.view{padding-left:calc(max(14px,1.2vw) + 86px);padding-right:max(20px,2vw)}
+@media(max-width:900px){
+  .nav{display:none}.top .cta{margin-left:auto}
+  .rail{top:auto;bottom:12px;left:50%;transform:translateX(-50%);flex-direction:row;padding:6px}
+  .rail a::after{display:none}
+  .view{padding-left:max(16px,4vw);padding-right:max(16px,4vw);padding-bottom:90px}
+}
+.tag{justify-self:start;align-self:start;width:max-content;max-width:100%;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.hero .tag{background:rgba(12,9,7,.5);color:#f7efe7;border-color:rgba(255,240,228,.3)}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--or)}
 
 /* Hero */
-header{background:linear-gradient(165deg,#6e4859 0%,#553646 50%,#432a37 100%);color:var(--blush);padding-block:clamp(40px,6vw,80px) clamp(120px,14vw,170px)}
-header h1{font-size:clamp(46px,6.6vw,96px);max-width:12ch;text-wrap:balance}
-header h1 em{color:#eec6b8}
-header .lede{max-width:46ch;font-size:clamp(20px,1.8vw,24px);color:rgba(252,249,247,.84);margin:20px 0 0}
-.steps{display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 0;padding:0;list-style:none;font-size:18px;color:rgba(252,249,247,.9)}
-.steps li{display:flex;align-items:center;gap:10px}
-.steps span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(252,249,247,.5);font-size:16px}
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:min(780px,calc(100vh - 90px));display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,4vw,56px);background:radial-gradient(120% 90% at 78% 40%,#ff7a24 0%,#c2410c 28%,#3a160a 58%,#120b08 80%)}
+.hero .art{position:absolute;inset:0 0 0 38%;z-index:0}
+.hero .art svg{width:100%;height:100%}
+.hero>*:not(.art){position:relative;z-index:1}
+.hero h1{font-size:clamp(56px,9.2vw,150px);margin:18px 0 22px;max-width:9ch}
+.hero p{max-width:40ch;font-size:clamp(17px,1.4vw,20px);color:rgba(247,239,231,.86);margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.float{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.9fr);gap:14px;margin-top:40px}
+@media(max-width:1100px){.float{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.float .dk{grid-column:1/-1}}
+@media(max-width:640px){.float{grid-template-columns:minmax(0,1fr)}.hero .art{inset:0;opacity:.45}}
+.fc{border-radius:22px;padding:18px 20px;background:rgba(22,17,13,.55);border:1px solid rgba(255,240,228,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.fc.cr{background:var(--cream);color:var(--dark);border:0}
+.fc.dk{background:var(--dark)}
+.fc small{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;opacity:.7;margin-bottom:6px}
+.fc .pair{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-stretch:80%;font-size:22px;text-transform:uppercase}
+.fc .pair em{font-style:normal;color:var(--or)}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats3 b{display:block;font-weight:700;font-stretch:72%;font-size:clamp(32px,3.2vw,46px);line-height:1}
+.stats3 span{font-size:14px;opacity:.75;line-height:1.3;display:block;margin-top:4px}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:14px 44px;padding:30px 4px;color:var(--mute);font-weight:700;font-stretch:80%;font-size:22px;text-transform:uppercase}
+.logos small{font:400 14px/1.3 var(--f);text-transform:none;max-width:22ch}
+
+/* Sections */
+section{padding-block:clamp(56px,8vw,110px) 0}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:16px 40px;align-items:start;margin-bottom:34px}
+@media(max-width:800px){.sh{grid-template-columns:minmax(0,1fr)}}
+.sh h2{font-size:clamp(42px,6vw,92px)}
+.lead{font-size:clamp(18px,1.6vw,22px);color:var(--mute);max-width:60ch;margin:18px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{border-radius:22px;padding:22px;background:var(--s1);border:1px solid var(--line)}
+.card.cr{background:var(--cream);color:var(--dark);border:0}
+.card.og{background:linear-gradient(160deg,#ff8a3d,#d9480f);color:var(--dark);border:0}
+.card h3{font-size:30px;margin-bottom:10px}
+.card p{margin:0;color:inherit;opacity:.82}
+.card.og p,.card.cr p{opacity:1}
+.big{display:block;font-weight:700;font-stretch:72%;font-size:clamp(54px,6vw,88px);line-height:.9;margin-bottom:10px}
+.src{display:block;font-size:13px;opacity:.6;margin-top:10px}
+.scn{display:flex;flex-direction:column;gap:12px}
+.scn .who{display:flex;align-items:center;gap:12px}
+.av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-weight:800;font-stretch:72%;font-size:20px;color:var(--dark);flex:none}
+.scn button{align-self:flex-start;margin-top:auto}
+.mini{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;min-height:44px;font-size:15px}
+.dist{display:flex;flex-direction:column;gap:12px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:16px}
+.dr .b{grid-column:1/-1;height:10px;border-radius:5px;background:var(--s2);overflow:hidden}
+.dr .b i{display:block;height:100%;border-radius:5px}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;counter-reset:r}
+.road .card::before{counter-increment:r;content:"Stage " counter(r);display:block;color:var(--or);font-size:14px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.road ul{margin:10px 0 0;padding-left:18px;opacity:.82}
+.close{margin-top:clamp(56px,8vw,110px);border-radius:28px;padding:clamp(28px,5vw,64px);background:radial-gradient(70% 120% at 100% 0%,#ff7a24,#9a330a 40%,#1c0f09 72%);display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+.close h2{font-size:clamp(44px,6.4vw,104px);max-width:11ch}
+footer{padding:36px 0 40px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
 
 /* App */
-main{margin-top:clamp(-150px,-12vw,-100px)}
-.app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--surface);border-radius:22px;padding:clamp(18px,2.4vw,28px);box-shadow:0 1px 2px rgba(26,12,18,.08),0 30px 60px -34px rgba(26,12,18,.6)}
-.card h2{font-size:clamp(30px,3vw,40px);margin-bottom:6px}
-.sub{color:var(--muted);font-size:17px;margin:0 0 14px}
-.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
-.preset{text-align:start;font:inherit;font-size:17px;line-height:1.3;padding:12px 14px;border-radius:16px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;min-height:44px}
-.preset b{display:block;font-weight:400;font-size:20px}
-.preset small{color:var(--muted);font-size:15px}
-.preset[aria-pressed=true]{border-color:var(--flam);background:var(--petal)}
-.leg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:10px;align-items:end;padding:14px 16px;border-radius:18px;background:var(--paper);border:1px solid var(--rule)}
-.leg label{grid-column:1/-1;font-size:15px;color:var(--label)}
-.flip{display:grid;place-items:center;margin:-8px auto;position:relative;z-index:1;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font-size:22px;cursor:pointer}
-select,input{font:inherit;font-size:19px;width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink)}
-input[readonly]{background:transparent;border-color:transparent;font-size:24px;text-align:end;padding-inline:0}
-.leg input{text-align:end}
-.bal{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--muted)}
-.bal button{font:inherit;font-size:15px;background:none;border:0;color:var(--accent);cursor:pointer;padding:6px 0;min-height:32px;text-decoration:underline;text-underline-offset:.2em}
-.say{font-size:clamp(21px,2vw,24px);line-height:1.35;margin:18px 0 12px;text-wrap:pretty}
-.split{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--rule)}
+.app{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;padding-top:6px}
+@media(max-width:1180px){.app{grid-template-columns:minmax(220px,280px) minmax(0,1fr)}.app .mkt{grid-column:2}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.app .mkt{grid-column:auto}}
+.panel{border-radius:24px;padding:20px;background:var(--s1);border:1px solid var(--line)}
+.panel h2{font-size:34px;margin-bottom:4px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 14px}
+.total{border-radius:18px;padding:16px;background:var(--cream);color:var(--dark);margin-bottom:12px}
+.total b{display:block;font-weight:700;font-stretch:72%;font-size:44px;line-height:1}
+.total small{font-size:13px;text-transform:uppercase;letter-spacing:.05em;opacity:.7}
+.coins{display:flex;flex-direction:column;gap:6px}
+.coin{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--s2);border:1px solid transparent;color:inherit;text-align:start;width:100%;min-height:56px}
+.coin:hover{border-color:var(--line)}
+.coin.sel{border-color:var(--or)}
+.coin .ic{grid-row:span 2}
+.coin b{font-weight:600}
+.coin .v{text-align:end;font-variant-numeric:tabular-nums}
+.coin small{color:var(--mute);font-size:13px}
+.ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-weight:800;font-stretch:72%;color:var(--dark);font-size:16px;flex:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--cream);color:var(--dark);border-color:var(--cream)}
+.leg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,160px);gap:10px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--s2)}
+.leg label{grid-column:1/-1;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--blue2)}
+select,input{font:inherit;font-size:17px;width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.leg input{text-align:end;font-weight:700;font-stretch:80%;font-size:24px}
+input[readonly]{background:transparent;border-color:transparent;padding-inline:0}
+.bal{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.bal button{background:none;border:0;color:var(--or2);padding:4px 0;font-size:14px;text-decoration:underline;text-underline-offset:.2em}
+.flip{display:grid;place-items:center;margin:-10px auto;position:relative;z-index:1;width:46px;height:46px;border-radius:50%;border:4px solid var(--s1);background:var(--or);color:var(--dark)}
+.say{font-size:19px;line-height:1.4;margin:16px 0 12px}
+.say em{font-style:normal;color:var(--or2)}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--s2)}
 .split i{display:block;height:100%;transition:width .4s}
-.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--muted);margin-top:8px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:8px}
 .key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
-.err{color:light-dark(#a8322a,#ff9b8f);font-size:17px;min-height:1.4em;margin:10px 0 0}
-.go{display:flex;width:100%;justify-content:center;margin-top:12px;border-radius:999px;padding:15px 22px;font:inherit;font-size:21px;cursor:pointer;color:var(--plum);border:1px solid #bd8370;
-  background:linear-gradient(180deg,#ecc0b0 0%,var(--flam) 52%,#bd8370 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 26px -14px rgba(26,12,18,.7)}
-.go:disabled{opacity:.45;cursor:not-allowed}
-.go:active{transform:scale(.98)}
-.done{font-size:17px;color:var(--label);min-height:1.4em;margin:10px 0 0;text-align:center}
-
-/* Market rows */
-.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
-.row:first-of-type{border-top:1px solid var(--rule)}
-.row.on{background:var(--petal);margin-inline:-14px;padding-inline:14px;border-radius:12px}
-.dot{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}
-.row .nm{font-size:20px}
-.row .px{text-align:end;font-size:20px;font-variant-numeric:tabular-nums}
-.row .chg{grid-column:2/-1;display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--muted)}
-.up{color:light-dark(#2f7a52,#7fd3a4)}.down{color:light-dark(#a8322a,#ff9b8f)}
-.depth{grid-column:2/-1;height:6px;border-radius:3px;background:var(--rule);overflow:hidden}
-.depth i{display:block;height:100%;border-radius:3px;transition:width .4s}
-
-/* Lower sections */
-section{padding-block:clamp(56px,8vw,110px) 0}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px;align-items:end;margin-bottom:28px}
-@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
-.head h2{font-size:clamp(38px,4.6vw,68px)}
-.head p{margin:0;color:var(--muted);max-width:56ch}
-.lab{font-size:16px;color:var(--label);margin-bottom:10px}
-.wallet{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.coin{background:var(--surface);border-radius:18px;padding:16px 18px;box-shadow:0 1px 2px rgba(26,12,18,.08),0 20px 40px -30px rgba(26,12,18,.5)}
-.coin small{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:16px}
-.coin b{display:block;font-weight:400;font-size:40px;line-height:1.05;margin-top:6px;font-variant-numeric:tabular-nums}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:end}
-.tools label{font-size:15px;color:var(--label);display:block;margin-bottom:4px}
-.btn{font:inherit;font-size:18px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-ol.log{margin:16px 0 0;padding-left:22px;color:var(--muted);font-size:17px}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
-.tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:18px}
-.tier.on{color:var(--accent)}
-.tier .b{grid-column:1/-1;height:6px;border-radius:3px;background:var(--rule)}
-.tier .b i{display:block;height:100%;border-radius:3px;background:var(--flam)}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;counter-reset:s}
-.how div{border-top:1px solid var(--rule);padding-top:16px}
-.how h3{font-size:30px;margin-bottom:8px}
-.how h3::before{counter-increment:s;content:counter(s);display:block;font-style:italic;color:var(--accent);font-size:44px;margin-bottom:6px}
-.how p{margin:0;color:var(--muted)}
-footer{margin-top:clamp(56px,8vw,110px);padding-block:28px 40px;border-top:1px solid var(--rule);color:var(--muted);font-size:16px}
-@media(prefers-reduced-motion:reduce){.split i,.depth i{transition:none}}
+.err{color:var(--down);font-size:15px;min-height:1.4em;margin:10px 0 0}
+.go{width:100%;justify-content:space-between;margin-top:8px;font-size:18px}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.done{font-size:15px;color:var(--blue2);min-height:1.4em;margin:10px 0 0;text-align:center}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line)}
+.row.on{background:var(--s2);border-radius:14px;border-color:transparent}
+.row .px{text-align:end;font-weight:700;font-stretch:80%;font-size:20px;font-variant-numeric:tabular-nums}
+.row .chg{grid-column:2/-1;display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.up{color:var(--up)}.down{color:var(--down)}
+.depth{grid-column:2/-1;height:5px;border-radius:3px;background:var(--s2);overflow:hidden}
+.depth i{display:block;height:100%;transition:width .4s}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mute)}
+.tier.on{color:var(--ink);font-weight:600}
+.tier.on span:last-child{color:var(--or)}
+.tier .b{grid-column:1/-1;height:5px;border-radius:3px;background:var(--s2)}
+.tier .b i{display:block;height:100%;border-radius:3px;background:var(--blue)}
+.tier.on .b i{background:var(--or)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.wc{border-radius:22px;padding:20px;background:var(--s1);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.wc b{font-weight:700;font-stretch:72%;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.wc small{color:var(--mute)}
+ol.log{margin:10px 0 0;padding-left:20px;color:var(--mute);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px}
+.tools label{display:block;font-size:13px;color:var(--blue2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.pill{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.pill:disabled{opacity:.4;cursor:not-allowed}
+.note{font-size:13px;color:var(--mute)}
+.top .cta{flex:none}
+@media(max-width:420px){.top .cta{font-size:15px;padding-left:14px;gap:8px;min-height:44px}.top .cta span{width:32px;height:32px}.logo{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="in">
-  <h1>Swap loyalty points <em>like currencies</em></h1>
-  <p class="lede">Points you'll never use at one brand can become points you will use at another. Every brand has a pool paired with LOX, and the pools set fair prices by themselves.</p>
-  <ol class="steps"><li><span>1</span>Pick a trade</li><li><span>2</span>Read what you get</li><li><span>3</span>Swap and watch prices move</li></ol>
-</div></header>
+<header class="top">
+  <a class="logo" href="#home"><b>L</b>LOX</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#exchange">Exchange</a><a href="#wallet">Wallet</a><a href="#home-token">Token</a><a href="#home-roadmap">Roadmap</a>
+  </nav>
+  <a class="cta" href="#exchange">Launch app <span>↗</span></a>
+</header>
 
-<main class="in">
+<nav class="rail" aria-label="App">
+  <a href="#home" data-tip="Home" aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+  <a href="#exchange" data-tip="Exchange" aria-label="Exchange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></a>
+  <a href="#wallet" data-tip="Wallet" aria-label="Wallet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2M6 6l9-3 2 3"/></svg></a>
+  <a href="#home-token" data-tip="LOX token" aria-label="LOX token"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8v8h5"/></svg></a>
+  <a href="#home-fees" data-tip="Fees" aria-label="Fees"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></a>
+</nav>
+
+<!-- ============ LANDING ============ -->
+<main id="v-home" class="view">
+  <div class="hero">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd2a8" stop-opacity=".9"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb47a"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+          <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2a06"/><stop offset="1" stop-color="#3a1206"/></linearGradient>
+        </defs>
+        <circle cx="330" cy="300" r="250" fill="url(#glow)"/>
+        <g fill="none" stroke="rgba(255,236,220,.28)" stroke-width="1.5">
+          <ellipse cx="330" cy="300" rx="230" ry="88" transform="rotate(-18 330 300)"/>
+          <ellipse cx="330" cy="300" rx="170" ry="60" transform="rotate(-18 330 300)" stroke-dasharray="4 8"/>
+        </g>
+        <ellipse cx="330" cy="460" rx="120" ry="18" fill="#000" opacity=".28"/>
+        <g transform="translate(330 300)">
+          <ellipse cx="0" cy="16" rx="98" ry="98" fill="url(#edge)"/>
+          <circle r="98" fill="url(#coin)"/>
+          <circle r="78" fill="none" stroke="#fff3e6" stroke-opacity=".55" stroke-width="2"/>
+          <path d="M-58 -46 A74 74 0 0 1 40 -62" stroke="#fff" stroke-opacity=".6" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <text y="20" text-anchor="middle" font-family="Archivo, Arial" font-weight="800" font-size="62" fill="#16110d" letter-spacing="-2">LOX</text>
+        </g>
+        <g font-family="Archivo, Arial" font-weight="700" font-size="15">
+          <g transform="translate(96 150) rotate(-12)"><rect width="150" height="94" rx="14" fill="#6fbf8a"/><rect width="150" height="94" rx="14" fill="url(#glow)" opacity=".25"/><circle cx="26" cy="26" r="11" fill="#16110d" opacity=".85"/><text x="16" y="74" fill="#16110d">BEAN CAFÉ</text><text x="134" y="31" text-anchor="end" fill="#16110d">5 PTS</text></g>
+          <g transform="translate(430 104) rotate(10)"><rect width="150" height="94" rx="14" fill="#e0675a"/><circle cx="26" cy="26" r="11" fill="#16110d" opacity=".85"/><text x="16" y="74" fill="#16110d">HARBOR HOTEL</text><text x="134" y="31" text-anchor="end" fill="#16110d">5 PTS</text></g>
+          <g transform="translate(70 380) rotate(8)"><rect width="150" height="94" rx="14" fill="#f0b545"/><circle cx="26" cy="26" r="11" fill="#16110d" opacity=".85"/><text x="16" y="74" fill="#16110d">COAST BANK</text><text x="134" y="31" text-anchor="end" fill="#16110d">6 PTS</text></g>
+          <g transform="translate(440 400) rotate(-9)"><rect width="150" height="94" rx="14" fill="#a3b4cc"/><circle cx="26" cy="26" r="11" fill="#16110d" opacity=".85"/><text x="16" y="74" fill="#16110d">SKYAIR</text><text x="134" y="31" text-anchor="end" fill="#16110d">2 PTS</text></g>
+        </g>
+        <g fill="none" stroke="#fff3e6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 9" opacity=".8">
+          <path d="M240 210 Q270 240 262 262"/><path d="M430 190 Q410 220 398 240"/><path d="M220 400 Q250 380 262 350"/><path d="M445 420 Q420 395 405 365"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="tag">Concept · Loyalty points exchange</span>
+      <h1>Points that <i>never</i> expire</h1>
+      <p>Swap the hotel points you'll never use for the airline miles you will. LOX turns loyalty points into tokens and trades them through open liquidity pools.</p>
+      <div class="btns"><a class="cta" href="#exchange">Try the exchange <span>↗</span></a><a class="ghost" href="#home-how"><span>↓</span>How it works</a></div>
+    </div>
+    <div class="float">
+      <div class="fc cr">
+        <small>Featured swap</small>
+        <div class="pair">5 Hotel reds <em>→</em> 2 Bank yellows</div>
+        <p style="margin:8px 0 12px;font-size:15px;color:#4a3b31">$10 of points you'd never redeem, moved to a bank you use every week.</p>
+        <button class="mini" type="button" data-try="0">Try this swap ↗</button>
+      </div>
+      <div class="fc">
+        <small>The loyalty market, per the LOX business plan</small>
+        <div class="stats3">
+          <div><b>$48B</b><span>points earned each year in the U.S.</span></div>
+          <div><b>$16B</b><span>of rewards go unused every year</span></div>
+          <div><b>~50%</b><span>average redemption rate</span></div>
+        </div>
+      </div>
+      <div class="fc dk">
+        <small>Your demo wallet</small>
+        <div class="pair"><span id="heroTotal">$0</span><em>↗</em></div>
+        <p style="margin:6px 0 0;font-size:15px;color:var(--mute)">Points from four brands and 6,000 LOX, ready to swap.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="logos"><small>Sample brands in this demo</small><span>Bean Café</span><span>Harbor Hotel</span><span>Coast Bank</span><span>SkyAir</span></div>
+
+  <section id="home-problem">
+    <div class="sh"><span class="tag">The problem</span><div><h2>Half of all points are <span class="o">left to expire</span></h2><p class="lead">You earn points with one company, but you can only spend them in its own small network. You stop flying that airline, or you never collect enough for a reward, and the points quietly expire.</p></div></div>
+    <div class="grid">
+      <div class="card cr"><span class="big">~50%</span><p>of loyalty points are never redeemed, so half the value companies hand out is wasted.</p><span class="src">Source: LOX whitepaper, citing industry studies</span></div>
+      <div class="card"><h3>Too few to use</h3><p>A small balance never reaches a reward worth having, so it sits until it expires.</p></div>
+      <div class="card"><h3>Wrong brand</h3><p>The shops you want are not among the issuer's partners, and points can't move between programmes.</p></div>
+      <div class="card og"><h3>The fix</h3><p>Let people swap points between companies, so every point keeps its value and keeps moving.</p></div>
+    </div>
+  </section>
+
+  <section id="home-how">
+    <div class="sh"><span class="tag">How it works</span><div><h2>Points in, <i>any</i> points out</h2><p class="lead">Companies register their loyalty points on LOX. Users move points in, where they become tokens on the blockchain, swap them, and move them back to spend.</p></div></div>
+    <div class="grid">
+      <div class="card"><h3>1. Tokenize</h3><p>Move points from a company's system into your LOX wallet. They're recorded on chain as tradable tokens.</p></div>
+      <div class="card"><h3>2. Swap</h3><p>Each brand has a pool paired with LOX. Your points go in one pool and come out of another. Points × LOX stays constant, which sets a fair price automatically.</p></div>
+      <div class="card"><h3>3. Redeem</h3><p>Send the new points back to that company's system and spend them like normal.</p></div>
+      <div class="card cr"><h3>For companies</h3><p>Issuers register their points, set the rules, and supply the pools. In return their points circulate more and get redeemed more.</p></div>
+    </div>
+  </section>
+
+  <section id="home-scenarios">
+    <div class="sh"><span class="tag">Real cases</span><div><h2>Four people, <span class="o">four swaps</span></h2><p class="lead">The whitepaper's own examples, with demo brands. Press Try to load each one in the exchange.</p></div></div>
+    <div class="grid" id="scenarios"></div>
+  </section>
+
+  <section id="home-token">
+    <div class="sh"><span class="tag">$LOX token</span><div><h2>One token <i>links</i> every pool</h2><p class="lead">LOX is the hub every brand's points trade against. Holding it lowers your fees, and staking it earns new LOX. A fixed supply of 100,000,000 ERC-20 tokens.</p></div></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+      <div class="card"><h3 style="margin-bottom:18px">Token distribution</h3><div class="dist" id="dist"></div></div>
+      <div class="grid" style="align-content:start">
+        <div class="card cr"><span class="big">100M</span><p>Fixed total supply. No more will ever be minted beyond staking rewards set at launch.</p></div>
+        <div class="card"><h3>Lower fees</h3><p>The more LOX you hold, the bigger your discount, up to 35%.</p></div>
+        <div class="card"><h3>Stake &amp; earn</h3><p>Stake LOX or add points to a pool to earn newly issued LOX.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="home-fees">
+    <div class="sh"><span class="tag">Fees</span><div><h2>Trade more, <span class="o">pay less</span></h2><p class="lead">A base fee set by your last 30 days of trading, cut by a discount for the LOX you hold. Final fee = base × (1 − discount). Example from the whitepaper: $7,500 traded and 6,000 LOX held gives 3% × (1 − 20%) = 2.4%.</p></div></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+      <div class="card"><h3>Base fee</h3><p style="margin-bottom:8px">By 30-day trading volume</p><div id="ta"></div></div>
+      <div class="card"><h3>LOX discount</h3><p style="margin-bottom:8px">By LOX balance held</p><div id="tb"></div></div>
+    </div>
+  </section>
+
+  <section id="home-roadmap">
+    <div class="sh"><span class="tag">Roadmap</span><div><h2>Four stages <i>to</i> launch</h2><p class="lead">From the LOX business plan. Concept stage today: no live platform or token.</p></div></div>
+    <div class="road">
+      <div class="card"><h3>Core</h3><ul><li>Tokenize loyalty points</li><li>Basic wallet</li><li>AMM for instant swaps</li></ul></div>
+      <div class="card"><h3>Expansion</h3><ul><li>Order book for set prices</li><li>Liquidity pools for all</li><li>KYC and security</li></ul></div>
+      <div class="card"><h3>Rollout</h3><ul><li>Plug into company loyalty systems</li><li>Banking, airlines, hotels first</li><li>Then retail and telecom</li></ul></div>
+      <div class="card cr"><h3>Advanced</h3><ul><li>LOX staking rewards</li><li>Cash withdrawal</li><li>Companies issue points on LOX</li></ul></div>
+    </div>
+  </section>
+
+  <div class="close"><h2>See your points <i>move</i></h2><a class="cta" href="#exchange">Open the exchange <span>↗</span></a></div>
+  <footer><span>LOX concept demo, based on the LOX whitepaper and business plan.</span><span>Browser simulation only: no blockchain, no real points, not an offer.</span></footer>
+</main>
+
+<!-- ============ EXCHANGE ============ -->
+<main id="v-exchange" class="view" hidden>
   <div class="app">
-    <form class="card" id="swap">
-      <h2>Swap</h2>
-      <p class="sub">Start with an example, or choose your own.</p>
+    <aside class="panel">
+      <h2>Wallet</h2>
+      <p class="sub">Tap a coin to sell it.</p>
+      <div class="total"><small>Total value</small><b id="wTotal">$0</b></div>
+      <div class="coins" id="coins"></div>
+    </aside>
+
+    <form class="panel" id="swap">
+      <h2>Exchange</h2>
+      <p class="sub">Pick an example, or set your own trade.</p>
       <div class="presets" id="presets"></div>
       <div class="leg">
         <label for="from">You give</label>
@@ -125,7 +333,7 @@ footer{margin-top:clamp(56px,8vw,110px);padding-block:28px 40px;border-top:1px s
         <input id="amt" type="number" min="0" step="any" value="5" inputmode="decimal" aria-label="Amount to give">
         <div class="bal"><span id="balFrom"></span><span><button type="button" data-p="0.5">Half</button> · <button type="button" data-p="1">All</button></span></div>
       </div>
-      <button type="button" class="flip" id="flip" aria-label="Swap give and get">⇅</button>
+      <button type="button" class="flip" id="flip" aria-label="Flip give and get">⇅</button>
       <div class="leg">
         <label for="to">You get</label>
         <select id="to"></select>
@@ -136,69 +344,69 @@ footer{margin-top:clamp(56px,8vw,110px);padding-block:28px 40px;border-top:1px s
       <div class="split" id="split"></div>
       <div class="key" id="key"></div>
       <p class="err" id="err" role="alert"></p>
-      <button class="go" id="go">Swap now</button>
+      <button class="cta go" id="go">Swap now <span>⇄</span></button>
       <p class="done" id="done" role="status"></p>
     </form>
 
-    <div class="card">
+    <div class="panel mkt">
       <h2>Market</h2>
-      <p class="sub">Price of one point today, and since the demo started.</p>
+      <p class="sub">Price of one point, and change since the demo started.</p>
       <div id="market"></div>
-      <p class="sub" style="margin:14px 0 0">The thin bar is how many points are left in each pool. Sell into a pool and its price drops; buy out of it and its price rises.</p>
+      <p class="note" style="margin:12px 0 0">The thin bar shows how many points are left in each pool. Sell into a pool and its price drops; buy out of it and its price rises.</p>
     </div>
   </div>
-  <p class="sub" style="margin-top:14px">Made-up brands, prices and balances for a demo. Not a real product, token or offer.</p>
-
-  <section>
-    <div class="head"><div><div class="lab">Your wallet</div><h2>What you <em>hold</em></h2></div><p>Values use today's market price, so they change as you trade.</p></div>
-    <div class="wallet" id="wallet"></div>
-    <div class="tools">
-      <div><label for="vol">Your 30-day trading (USD)</label><input id="vol" type="number" min="0" step="100" style="width:200px"></div>
-      <button class="btn" id="undo" type="button">Undo last swap</button>
-      <button class="btn" id="reset" type="button">Start over</button>
-    </div>
-    <ol class="log" id="log"></ol>
-  </section>
-
-  <section>
-    <div class="head"><div><div class="lab">The fee</div><h2>Trade more, <em>pay less</em></h2></div><p>Your base fee depends on how much you traded in the last 30 days. Holding LOX takes a discount off it. Final fee = base × (1 − discount). Your current tiers are highlighted.</p></div>
-    <div class="tiers">
-      <div><div class="lab">Base fee, by 30-day trading</div><div id="ta"></div></div>
-      <div><div class="lab">Discount, by LOX held</div><div id="tb"></div></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="head"><div><div class="lab">Under the hood</div><h2>One swap, <em>step by step</em></h2></div><p>Each pool holds points on one side and LOX on the other. Points × LOX stays the same number before and after every trade: that rule sets the price.</p></div>
-    <div class="how">
-      <div><h3>The fee comes off</h3><p>Your fee rate is taken from the points you give. The rest goes into the first pool.</p></div>
-      <div><h3>Pool one pays LOX</h3><p>Your points go in, LOX comes out, and the pool's points × LOX stays the same.</p></div>
-      <div><h3>Pool two pays points</h3><p>That LOX goes into the second pool, which pays out the points you wanted by the same rule.</p></div>
-      <div><h3>Prices adjust</h3><p>The pool you sold into now holds more points, so each is worth less. Bigger trades move prices more.</p></div>
-    </div>
-  </section>
+  <p class="note" style="margin-top:14px">Made-up brands, prices and balances. Not a real product, token or offer.</p>
 </main>
 
-<footer><div class="in">LOX concept demo, based on the LOX whitepaper. A browser simulation only: no blockchain, no real points, no real money.</div></footer>
+<!-- ============ WALLET ============ -->
+<main id="v-wallet" class="view" hidden>
+  <div class="sh" style="margin-top:10px"><span class="tag">Your wallet</span><div><h2>Worth <span class="o" id="wTotal2">$0</span></h2><p class="lead">Values use today's market prices, so they change every time you trade.</p></div></div>
+  <div class="wgrid" id="wcards"></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:14px">
+    <div class="panel">
+      <h2>Activity</h2>
+      <ol class="log" id="log"></ol>
+      <p class="sub" id="nolog" style="margin-top:10px">No swaps yet.</p>
+      <div class="tools">
+        <div><label for="vol">30-day trading (USD)</label><input id="vol" type="number" min="0" step="100" style="width:190px"></div>
+        <button class="pill" id="undo" type="button">Undo last swap</button>
+        <button class="pill" id="reset" type="button">Start over</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Your fee</h2>
+      <p class="say" id="feeNow"></p>
+      <div id="ta2"></div>
+    </div>
+  </div>
+  <footer><span>LOX concept demo.</span><span>Browser simulation only: no blockchain, no real points, not an offer.</span></footer>
+</main>
 
 <script>
 {
 const TOK = [
-  {id:'green', name:'Bean Café greens', c:'#5f9a72', usd:1},
-  {id:'red', name:'Harbor Hotel reds', c:'#c0564a', usd:2},
-  {id:'yellow', name:'Coast Bank yellows', c:'#d9a441', usd:5},
-  {id:'silver', name:'SkyAir silvers', c:'#6f86a6', usd:20},
+  {id:'green', name:'Bean Café greens', sh:'BC', c:'#6fbf8a', usd:1},
+  {id:'red', name:'Harbor Hotel reds', sh:'HH', c:'#e0675a', usd:2},
+  {id:'yellow', name:'Coast Bank yellows', sh:'CB', c:'#f0b545', usd:5},
+  {id:'silver', name:'SkyAir silvers', sh:'SA', c:'#a3b4cc', usd:20},
 ];
-const LOXT = {id:'lox', name:'LOX', c:'#7a5c69', usd:.10};
+const LOXT = {id:'lox', name:'LOX', sh:'L', c:'#ff6a1a', usd:.10};
 const LOX_USD = .10, POOL_USD = 100000;
 const A = [[1000,.05],[5000,.04],[10000,.03],[20000,.02],[50000,.01],[Infinity,.005]];
 const B = [[0,0],[1000,.10],[5000,.15],[10000,.20],[20000,.25],[50000,.30],[Infinity,.35]];
 const PRESETS = [
-  {t:'Hotel → Bank', d:'5 reds for yellows', from:'red', to:'yellow', amt:5},
-  {t:'Bank → Airline', d:'6 yellows for silvers', from:'yellow', to:'silver', amt:6},
-  {t:'Café → LOX', d:'Cash out 5 greens', from:'green', to:'lox', amt:5},
-  {t:'Whale trade', d:'$25,000 of reds', from:'red', to:'yellow', amt:12500, whale:true},
+  {t:'Hotel → Bank', from:'red', to:'yellow', amt:5},
+  {t:'Bank → Airline', from:'yellow', to:'silver', amt:6},
+  {t:'Café → LOX', from:'green', to:'lox', amt:5},
+  {t:'Whale trade', from:'red', to:'yellow', amt:12500, whale:true},
 ];
+const SCN = [
+  {n:'Alex', c:'#e0675a', t:'Hotel points to bank points', d:'Stayed at Harbor Hotel and earned 5 reds ($10). Swaps them for about 2 Coast Bank yellows.', p:0},
+  {n:'John', c:'#a3b4cc', t:'Saving for a flight', d:'Holds 6 Coast Bank yellows ($30). Swaps them toward SkyAir silvers for an air ticket.', p:1},
+  {n:'Bob', c:'#6fbf8a', t:'Cashing out small change', d:'Has 5 Bean Café greens ($5) he won\'t use. Sells them for LOX, accepting a small discount.', p:2},
+  {n:'Lucy', c:'#f0b545', t:'Paying lower fees', d:'Keeps over 1,000 LOX in her wallet, so every swap gets a fee discount. Your demo wallet holds 6,000.', p:0},
+];
+const DIST = [['Market: DEX pools and exchange listings', 60, '#ff6a1a'], ['Presale, with vesting', 15, '#a3b4cc'], ['Team, partners, development (18-month vesting)', 15, '#6f86a6'], ['Airdrops for early users', 5, '#ffb47a'], ['Marketing launch', 5, '#f6eee4']];
 const tierA = v => A.find(([m]) => v <= m)[1];
 const tierB = l => B.find(([m]) => l <= m)[1];
 // Constant product: what dx of X buys of Y while X*Y stays equal.
@@ -217,16 +425,17 @@ const fmt = (n, d = 2) => n.toLocaleString('en-US', {maximumFractionDigits: d});
 const pct = x => fmt(x * 100, 2) + '%';
 const priceLox = id => id === 'lox' ? 1 : S.pools[id].lox / S.pools[id].pts;
 const usdOf = (id, n) => n * priceLox(id) * LOX_USD;
+const ic = id => `<span class="ic" style="background:${tok(id).c}">${tok(id).sh}</span>`;
+const ids = TOK.map(t => t.id).concat('lox');
+const total = () => ids.reduce((s, id) => s + usdOf(id, S.wallet[id]), 0);
 
-// Quote a swap on a state; null if not possible.
 function quote(st, from, to, amt) {
   if (!(amt > 0) || from === to) return null;
   const rate = tierA(st.vol) * (1 - tierB(st.wallet.lox - (from === 'lox' ? amt : 0)));
   const fee = amt * rate, net = amt - fee;
   const lox = from === 'lox' ? net : out(net, st.pools[from].pts, st.pools[from].lox);
   const got = to === 'lox' ? lox : out(lox, st.pools[to].lox, st.pools[to].pts);
-  const spot = priceLox(from) / priceLox(to);
-  return {rate, fee, net, lox, got, impact: Math.max(0, 1 - got / (net * spot))};
+  return {rate, fee, net, lox, got, impact: Math.max(0, 1 - got / (net * priceLox(from) / priceLox(to)))};
 }
 function apply(st, from, to, amt, q) {
   st.wallet[from] -= amt; st.wallet[to] += q.got;
@@ -234,13 +443,13 @@ function apply(st, from, to, amt, q) {
   if (to !== 'lox') { st.pools[to].lox += q.lox; st.pools[to].pts -= q.got; }
 }
 
-const ids = TOK.map(t => t.id).concat('lox');
+// Static parts
 $('from').innerHTML = ids.map(id => `<option value="${id}">${tok(id).name}</option>`).join('');
 $('to').innerHTML = $('from').innerHTML;
 $('from').value = 'red'; $('to').value = 'yellow';
-$('presets').innerHTML = PRESETS.map((p, i) => `<button type="button" class="preset" data-i="${i}" aria-pressed="false"><b>${p.t}</b><small>${p.d}</small></button>`).join('');
-
-// Tier rows with a bar sized against the largest value in that table.
+$('presets').innerHTML = PRESETS.map((p, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false">${p.t}</button>`).join('');
+$('scenarios').innerHTML = SCN.map((s, i) => `<div class="card scn${i === 3 ? ' cr' : ''}"><div class="who"><span class="av" style="background:${s.c}">${s.n[0]}</span><h3 style="margin:0">${s.n}</h3></div><b>${s.t}</b><p>${s.d}</p><button class="mini" type="button" data-try="${s.p}">Try it ↗</button></div>`).join('');
+$('dist').innerHTML = DIST.map(([n, v, c]) => `<div class="dr"><span>${n}</span><b>${v}%</b><div class="b"><i style="width:${v / 60 * 100}%;background:${c}"></i></div></div>`).join('');
 const tierRows = (T, on, label) => T.map(([m, v], i) => ({m, v, i})).filter(r => r.m !== 0)
   .map(r => `<div class="tier${r.v === on ? ' on' : ''}"><span>${label(r)}</span><span>${pct(r.v)}</span><div class="b"><i style="width:${r.v / Math.max(...T.map(x => x[1])) * 100}%"></i></div></div>`).join('');
 const rangeA = r => r.i === 0 ? `Under $${fmt(r.m)}` : r.m === Infinity ? `Over $${fmt(A[r.i-1][0])}` : `$${fmt(A[r.i-1][0])} – $${fmt(r.m)}`;
@@ -249,8 +458,8 @@ const rangeB = r => r.m === Infinity ? `Over ${fmt(B[r.i-1][0])} LOX` : r.i === 
 function render() {
   const from = $('from').value, to = $('to').value, amt = +$('amt').value;
   const q = quote(S, from, to, amt), F = tok(from), T = tok(to);
-  let err = from === to ? 'Pick two different kinds of points.'
-    : !(amt > 0) ? 'Enter how many points to give.'
+  let err = from === to ? 'Pick two different coins.'
+    : !(amt > 0) ? 'Enter how much to give.'
     : amt > S.wallet[from] + 1e-9 ? `You only have ${fmt(S.wallet[from], 4)} ${F.name}.` : '';
   if (q && to !== 'lox' && q.got >= S.pools[to].pts) err = 'The pool cannot pay out that much.';
   $('err').textContent = err;
@@ -258,40 +467,51 @@ function render() {
   $('got').value = q ? fmt(q.got, 4) : '';
   $('balFrom').textContent = `You have ${fmt(S.wallet[from], 4)}`;
   $('balTo').textContent = `You have ${fmt(S.wallet[to], 4)}`;
-  $('route').textContent = from !== 'lox' && to !== 'lox' && from !== to ? 'via LOX' : '';
+  $('route').textContent = from !== 'lox' && to !== 'lox' && from !== to ? 'Routed via LOX' : '';
 
   if (q) {
     const vin = usdOf(from, amt), vout = usdOf(to, q.got), vfee = usdOf(from, q.fee), vimp = Math.max(0, vin - vfee - vout);
-    $('say').innerHTML = `You give <b>$${fmt(vin)}</b> of ${F.name} and get <b>$${fmt(vout)}</b> of ${T.name}. The fee is <em>$${fmt(vfee)}</em> (${pct(q.rate)})` +
-      (q.impact > .001 ? `, and your trade size costs another <em>$${fmt(vimp)}</em> in price impact.` : '. Price impact is tiny at this size.');
-    const parts = [['You get', vout, T.c], ['Fee', vfee, '#d6a08e'], ['Price impact', vimp, '#7a5c69']];
+    $('say').innerHTML = `You give <b>$${fmt(vin)}</b> of ${F.name} and get <b>$${fmt(vout)}</b> of ${T.name}. Fee <em>$${fmt(vfee)}</em> (${pct(q.rate)})` +
+      (q.impact > .001 ? `, plus <em>$${fmt(vimp)}</em> lost to price impact from the trade's size.` : '. Price impact is tiny at this size.');
+    const parts = [['You get', vout, T.c], ['Fee', vfee, '#ff9a52'], ['Price impact', vimp, '#6f86a6']];
     $('split').innerHTML = parts.map(([, v, c]) => `<i style="width:${v / vin * 100}%;background:${c}"></i>`).join('');
     $('key').innerHTML = parts.map(([n, v, c]) => `<span style="--c:${c}">${n} ${pct(v / vin)}</span>`).join('');
   } else { $('say').textContent = ''; $('split').innerHTML = ''; $('key').innerHTML = ''; }
 
   $('market').innerHTML = TOK.map(t => {
     const p = priceLox(t.id) * LOX_USD, ch = p / t.usd - 1, on = from === t.id || to === t.id;
-    const left = Math.min(100, S.pools[t.id].pts / (POOL_USD / t.usd) * 50);
     const cls = Math.abs(ch) < .0005 ? '' : ch > 0 ? 'up' : 'down';
-    return `<div class="row${on ? ' on' : ''}"><span class="dot" style="background:${t.c}"></span><span class="nm">${t.name}</span><span class="px">$${fmt(p, 3)}</span>
-      <div class="chg"><span>${fmt(S.pools[t.id].pts, 0)} points in pool</span><span class="${cls}">${cls ? (ch > 0 ? '▲ ' : '▼ ') + pct(Math.abs(ch)) : 'no change'}</span></div>
-      <div class="depth"><i style="width:${left}%;background:${t.c}"></i></div></div>`;
-  }).join('') + `<div class="row"><span class="dot" style="background:${LOXT.c}"></span><span class="nm">LOX</span><span class="px">$${LOX_USD.toFixed(2)}</span><div class="chg"><span>Fixed in this demo</span><span></span></div></div>`;
+    return `<div class="row${on ? ' on' : ''}">${ic(t.id)}<span>${t.name}</span><span class="px">$${fmt(p, 3)}</span>
+      <div class="chg"><span>${fmt(S.pools[t.id].pts, 0)} in pool</span><span class="${cls}">${cls ? (ch > 0 ? '▲ ' : '▼ ') + pct(Math.abs(ch)) : 'no change'}</span></div>
+      <div class="depth"><i style="width:${Math.min(100, S.pools[t.id].pts / (POOL_USD / t.usd) * 50)}%;background:${t.c}"></i></div></div>`;
+  }).join('') + `<div class="row">${ic('lox')}<span>LOX</span><span class="px">$${LOX_USD.toFixed(2)}</span><div class="chg"><span>Fixed in this demo</span><span></span></div></div>`;
 
-  $('wallet').innerHTML = ids.map(id => `<div class="coin"><small><span class="dot" style="background:${tok(id).c}"></span>${tok(id).name}</small><b>${fmt(S.wallet[id], 2)}</b><small>≈ $${fmt(usdOf(id, S.wallet[id]))}</small></div>`).join('');
-  if (document.activeElement !== $('vol')) $('vol').value = Math.round(S.vol);
+  const tv = '$' + fmt(total());
+  $('wTotal').textContent = tv; $('wTotal2').textContent = tv; $('heroTotal').textContent = tv;
+  $('coins').innerHTML = ids.map(id => `<button type="button" class="coin${id === from ? ' sel' : ''}" data-coin="${id}">${ic(id)}<b>${tok(id).name}</b><span class="v">${fmt(S.wallet[id], 2)}</span><small>${id === 'lox' ? 'Hub token' : '1 pt ≈ $' + fmt(usdOf(id, 1), 3)}</small><small class="v">$${fmt(usdOf(id, S.wallet[id]))}</small></button>`).join('');
+  $('wcards').innerHTML = ids.map(id => `<div class="wc">${ic(id)}<small>${tok(id).name}</small><b>${fmt(S.wallet[id], 2)}</b><small>≈ $${fmt(usdOf(id, S.wallet[id]))}</small></div>`).join('');
+
   const loxNow = S.wallet.lox - (from === 'lox' && amt > 0 ? amt : 0);
   $('ta').innerHTML = tierRows(A, tierA(S.vol), rangeA);
   $('tb').innerHTML = tierRows(B, tierB(loxNow), rangeB);
+  $('ta2').innerHTML = tierRows(A, tierA(S.vol), rangeA);
+  $('feeNow').innerHTML = `Base ${pct(tierA(S.vol))} × (1 − ${pct(tierB(S.wallet.lox))} LOX discount) = <em>${pct(tierA(S.vol) * (1 - tierB(S.wallet.lox)))}</em> per swap.`;
+  if (document.activeElement !== $('vol')) $('vol').value = Math.round(S.vol);
   $('log').innerHTML = S.log.map(l => `<li>${l}</li>`).join('');
+  $('nolog').hidden = S.log.length > 0;
   $('undo').disabled = !hist.length;
-  document.querySelectorAll('.preset').forEach(b => {
+  document.querySelectorAll('.chip').forEach(b => {
     const p = PRESETS[b.dataset.i];
     b.setAttribute('aria-pressed', String(p.from === from && p.to === to && p.amt === amt));
   });
 }
 
 const touch = () => { $('done').textContent = ''; render(); };
+function loadPreset(i) {
+  const p = PRESETS[i];
+  if (p.whale && S.wallet[p.from] < p.amt) { S.wallet[p.from] += p.amt; S.log.unshift(`Added ${fmt(p.amt)} ${tok(p.from).name} for the whale trade.`); }
+  $('from').value = p.from; $('to').value = p.to; $('amt').value = p.amt; touch();
+}
 $('swap').addEventListener('submit', e => {
   e.preventDefault();
   const from = $('from').value, to = $('to').value, amt = +$('amt').value, q = quote(S, from, to, amt);
@@ -303,13 +523,16 @@ $('swap').addEventListener('submit', e => {
   S.log.unshift(msg);
   $('amt').value = +Math.min(amt, S.wallet[from]).toFixed(4);
   render();
-  $('done').textContent = 'Done. ' + msg + ' See how the market moved.';
+  $('done').textContent = 'Done. ' + msg;
 });
-$('presets').addEventListener('click', e => {
-  const b = e.target.closest('.preset'); if (!b) return;
-  const p = PRESETS[b.dataset.i];
-  if (p.whale && S.wallet[p.from] < p.amt) { S.wallet[p.from] += p.amt; S.log.unshift(`Added ${fmt(p.amt)} ${tok(p.from).name} for the whale trade.`); }
-  $('from').value = p.from; $('to').value = p.to; $('amt').value = p.amt; touch();
+$('presets').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) loadPreset(b.dataset.i); });
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-try]'); if (t) { loadPreset(t.dataset.try); location.hash = 'exchange'; }
+});
+$('coins').addEventListener('click', e => {
+  const b = e.target.closest('[data-coin]'); if (!b) return;
+  if (b.dataset.coin === $('to').value) $('to').value = $('from').value;
+  $('from').value = b.dataset.coin; $('amt').value = +Math.min(+$('amt').value || 1, S.wallet[b.dataset.coin]).toFixed(4); touch();
 });
 document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { $('amt').value = +(S.wallet[$('from').value] * b.dataset.p).toFixed(4); touch(); }));
 $('flip').addEventListener('click', () => { const f = $('from').value; $('from').value = $('to').value; $('to').value = f; touch(); });
@@ -318,6 +541,20 @@ $('vol').addEventListener('input', () => { S.vol = Math.max(0, +$('vol').value |
 $('undo').addEventListener('click', () => { if (hist.length) { S = JSON.parse(hist.pop()); touch(); } });
 $('reset').addEventListener('click', () => { S = fresh(); hist = []; $('from').value = 'red'; $('to').value = 'yellow'; $('amt').value = 5; touch(); });
 
+// Views: #exchange and #wallet are app screens; #home and #home-<section> are the landing page.
+function route() {
+  const h = location.hash.slice(1) || 'home', v = h.startsWith('home') ? 'home' : ['exchange', 'wallet'].includes(h) ? h : 'home';
+  ['home', 'exchange', 'wallet'].forEach(n => $('v-' + n).hidden = n !== v);
+  document.querySelectorAll('.nav a, .rail a').forEach(a => {
+    const ah = a.getAttribute('href').slice(1);
+    a.toggleAttribute('aria-current', ah === h || (ah === 'home' && h === 'home'));
+    if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
+  });
+  const sec = h.startsWith('home-') && document.getElementById(h);
+  sec ? sec.scrollIntoView() : scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+
 // Self-check: K stays constant, fee matches the whitepaper example (6,000 LOX, $7,500 → 2.4%).
 {
   const t = fresh(), q = quote(t, 'red', 'yellow', 5), k0 = t.pools.red.pts * t.pools.red.lox;
@@ -325,7 +562,7 @@ $('reset').addEventListener('click', () => { S = fresh(); hist = []; $('from').v
   console.assert(Math.abs(q.rate - .024) < 1e-12, 'fee tier');
   console.assert(Math.abs(t.pools.red.pts * t.pools.red.lox - k0) / k0 < 1e-12, 'K constant');
 }
-render();
+render(); route();
 }
 </script>
 </body>
