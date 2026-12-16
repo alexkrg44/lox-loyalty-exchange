@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-16T04:13:45.219Z",
+        "reason": "Claude: Inter as body font was prescribed by the artifact server's design guide card (Outfit + Inter) for this LOX demo page"
+      }
+    ]
+  }
+}
