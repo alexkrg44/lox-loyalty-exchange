@@ -1,37 +1,90 @@
-# LOX: loyalty points exchange (concept + demo)
+# LOX: Loyalty Points Exchange
 
-A personal concept project: a marketplace where loyalty points from different brands (hotels, banks, airlines, cafés) can be swapped for each other instead of expiring.
+**Swap the loyalty points you'll never use for the ones you will.**
 
-**Status:** concept and demo only. No token sale, no live product, not an offer.
+LOX was a startup idea for a blockchain marketplace where loyalty points from different companies (hotels, banks, airlines, cafés) are turned into tokens and traded with each other through liquidity pools, instead of being left to expire.
+
+> **Status: archived.** We followed the roadmap through the concept and planning stage (whitepaper, business plan, early partner talks), then decided to stop before building the platform. This repo keeps the project: the original documents and a working demo of the exchange.
+
+---
+
+## The problem
+
+- About **half of all loyalty points are never redeemed**. People don't collect enough for a reward, stop using the brand, or can't spend points where they want.
+- Points are locked inside each company's own network and can't move between programmes.
+- Per the LOX business plan, U.S. consumers earn about **$48B** in points a year, and about **$16B** goes unused.
+
+## The idea
+
+1. **Tokenize**: users move points from a company's system into a LOX wallet, where they become tokens on the blockchain.
+2. **Swap**: every brand has a liquidity pool paired with the **LOX** token. Points go into one pool and come out of another (A → LOX → B). Each pool keeps **points × LOX = K** constant, an automated market maker like Uniswap, so prices adjust to demand by themselves.
+3. **Redeem**: users send the new points back to that company and spend them normally.
+
+Companies register their points, set the rules and supply the pools. In return their points circulate and get redeemed more.
+
+**Fees** (from the whitepaper): a base rate from 5% down to 0.5% depending on your last 30 days of trading, cut by up to 35% if you hold LOX. Final fee = base × (1 − discount). Example: $7,500 traded and 6,000 LOX held gives 3% × (1 − 20%) = **2.4%**.
+
+**$LOX token**: fixed supply of 100,000,000 (ERC-20). 60% market liquidity (DEX pools and exchange listings), 15% presale with vesting, 15% team, partners and development (18-month vesting), 5% airdrops, 5% marketing.
+
+---
 
 ## The demo
 
-Open [`index.html`](index.html) in any browser. No install needed. It has three screens, switched from the left icon bar:
+A working browser simulation of the exchange. Open [`index.html`](index.html) in any browser: no install, no build step.
 
-- **Home**: landing page with the problem, how it works, four example users, the LOX token, fees and roadmap.
-- **Exchange**: your wallet on the left, the swap in the middle, live market prices on the right.
-- **Wallet**: balances, activity, undo and your current fee.
+| Screen | What it does |
+|---|---|
+| **Home** | Landing page: the problem, how it works, the whitepaper's four example users (each with a *Try it* button), the token, fees and roadmap. |
+| **Exchange** | Your wallet on the left (tap a coin to sell it), the swap in the middle, live market prices on the right. One-click example trades, a plain-English summary of each swap, and a bar showing what you keep vs. fee vs. price impact. |
+| **Wallet** | Balances, activity log, undo / start over, and your current fee tier. |
 
-- Pick an example trade or choose your own points to give and get.
-- A plain-English line tells you what you give, what you get, the fee and the price impact.
-- Press **Swap now** and watch the market prices move.
+A left icon bar switches screens (it moves to the bottom on phones). Brands, prices and balances are made up.
 
-Brands, prices and balances in the demo are made up.
+Try the **Whale trade** example: swapping $25,000 of hotel points into a pool worth $100,000 per side returns only about $16,400. That's price impact, and it shows how much money companies would need to put into the pools for the exchange to work.
 
-## How it works
+## Code
 
-- Each brand's points sit in a pool paired with the **LOX** token.
-- A swap goes points → LOX → other points, through two pools.
-- Each pool keeps **points × LOX = K** constant (a constant-product market maker, like Uniswap). That rule sets the price: sell into a pool and its price drops, buy out of it and its price rises.
-- **Fee** = base rate by your 30-day trading volume × (1 − discount for LOX held), as in the whitepaper. The fee is taken from what you give before it enters the pool.
+```
+index.html          the page: landing, exchange and wallet screens
+css/style.css       dark theme, orange accent, slate-blue details, responsive layout
+js/amm.js           exchange engine: constant-product pools, swap quotes, fee tiers
+js/wallet.js        wallet: balances, swaps, checks, undo history
+js/app.js           site logic: rendering, example trades, routing between screens
+tests/amm.test.js   engine tests (run with Node)
+docs/               original whitepaper and business plan (2024)
+```
+
+`js/amm.js` has no dependencies and works both in the browser and in Node. Plain HTML, CSS and JavaScript: no frameworks.
+
+Run the tests:
+
+```bash
+node tests/amm.test.js
+```
+
+They check the whitepaper's fee example (2.4%), that every swap keeps points × LOX constant in both pools, that big trades get worse prices, and that invalid trades are refused.
+
+## Roadmap (from the business plan)
+
+| Stage | Plan | Where we got |
+|---|---|---|
+| Concept | Whitepaper, business plan, token model, partner talks | ✅ Done (2024) |
+| 1. Core | Tokenize points, basic wallet, AMM for instant swaps | Browser demo only (this repo) |
+| 2. Expansion | Order book, liquidity pools for everyone, KYC and security | Not started |
+| 3. Rollout | Plug into company loyalty systems: banking, airlines, hotels first | Not started |
+| 4. Advanced | LOX staking, cash withdrawal, companies issue points directly on LOX | Not started |
+
+## Why we stopped
+
+The hardest part wasn't the technology. Points that expire are profit for the companies that issue them, so they have little reason to connect their programmes to an exchange that raises redemption. Without them, users can't move points in or out. On top of that, a token sale brings heavy crypto regulation, and larger players already offer point transfers through direct partnerships.
 
 ## Documents
 
-- [`docs/LOX Whitepaper.pdf`](docs/LOX%20Whitepaper.pdf): the idea, protocol, token and fee model (2024).
-- [`docs/LOX Business Plan.pdf`](docs/LOX%20Business%20Plan.pdf): market, competition, revenue model and roadmap (2024).
+- [`docs/LOX Whitepaper.pdf`](docs/LOX%20Whitepaper.pdf): idea, protocol, wallet, exchange mechanism, token and fees.
+- [`docs/LOX Business Plan.pdf`](docs/LOX%20Business%20Plan.pdf): market, competition, marketing, revenue model, projections, risks.
 
-## Known gaps
+These are the original 2024 drafts, kept as they were. Some token and financial figures in them don't add up, and the roadmap dates have passed.
 
-- The PDFs are the original 2024 drafts: some token and financial numbers don't add up, and the roadmap dates have passed.
-- The demo is a browser simulation: no blockchain, no smart contract, LOX price fixed at $0.10.
-- The biggest real-world blocker is not technical: brands earn money from points that expire, so they have little reason to connect their programmes to an exchange.
+---
+
+Built by **Alexandros Karageorgos**. Concept project, not an offer of any token or financial product.
