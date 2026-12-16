@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" width="420" alt="Loyalty Xchange logo"></p>
+
 # LOX: Loyalty Points Exchange
 
 **Swap the loyalty points you'll never use for the ones you will.**
@@ -30,7 +32,9 @@ Companies register their points, set the rules and supply the pools. In return t
 
 ## The demo
 
-A working browser simulation of the exchange. Open [`index.html`](index.html) in any browser: no install, no build step.
+**Live demo: https://alexkrg44.github.io/lox-loyalty-exchange/**
+
+A working browser simulation of the exchange. You can also open [`index.html`](index.html) in any browser: no install, no build step.
 
 | Screen | What it does |
 |---|---|
@@ -51,6 +55,7 @@ js/amm.js           exchange engine: constant-product pools, swap quotes, fee ti
 js/wallet.js        wallet: balances, swaps, checks, undo history
 js/app.js           site logic: rendering, example trades, routing between screens
 tests/amm.test.js   engine tests (run with Node)
+assets/             logo: original image and the redrawn vector versions
 docs/               original whitepaper and business plan (2024)
 ```
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="Loyalty Xchange">
+  <defs><mask id="gap"><rect width="420" height="100" fill="#fff"/><rect x="-22" y="-11" width="44" height="22" transform="translate(205 50) rotate(-45) scale(.74)" fill="#000" stroke="#000" stroke-width="6"/></mask></defs>
+  <text x="152" y="66" text-anchor="end" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="46" letter-spacing="-1" fill="#22c9a0">Loyalty</text>
+  <path d="M-60 -11H34V-26L62 0L34 26V11H-60L-47 0Z" transform="translate(205 50) rotate(-45) scale(.74)" fill="#22c9a0"/>
+  <g mask="url(#gap)"><path d="M-60 -11H34V-26L62 0L34 26V11H-60L-47 0Z" transform="translate(205 50) rotate(45) scale(.74)" fill="#22c9a0"/></g>
+  <text x="246" y="66" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-weight="600" font-size="46" letter-spacing="-1" fill="#22c9a0">change</text>
+</svg>
